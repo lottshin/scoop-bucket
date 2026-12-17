@@ -1,15 +1,18 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Isolated config and credential profiles for Codex CLI, Claude Code, Gemini CLI, OpenCode, and Qwen Code",
   "homepage": "https://github.com/lottshin/profile-isolator",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/lottshin/profile-isolator/releases/download/v2.1.0/ProfileIsolator-windows-x64-portable.zip",
-      "hash": "1c75a0eb34064b5b255f14ab5a77d7fcca18d40c25f245d28412792ee83ab0c7"
+      "url": "https://github.com/lottshin/profile-isolator/releases/download/v2.2.0/ProfileIsolator-windows-x64-portable.zip",
+      "hash": "3efb8a3a206a598d3eb59306460e051ba8de3c60b9f99cb23655ba29d8a05619"
     }
   },
-  "bin": "ProfileIsolator.exe",
+  "bin": [
+    "ProfileIsolator.exe",
+    "pi.exe"
+  ],
   "shortcuts": [
     [
       "ProfileIsolator.exe",
