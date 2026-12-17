@@ -17,6 +17,6 @@ scoop bucket add lottshin https://github.com/lottshin/scoop-bucket
 ### Upgrade / Uninstall
 
 ```powershell
-scoop update lottshin/profile-isolator
+scoop update; scoop update profile-isolator
 scoop uninstall profile-isolator
 ```
