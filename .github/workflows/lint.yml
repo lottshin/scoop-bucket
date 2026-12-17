@@ -1,0 +1,53 @@
+name: Lint Bucket
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Validate Scoop manifests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate bucket JSON manifests
+        run: |
+          python3 - <<'PY'
+          import glob
+          import json
+          import re
+          import sys
+
+          files = sorted(glob.glob("bucket/*.json"))
+          if not files:
+              print("No bucket/*.json manifests found.", file=sys.stderr)
+              sys.exit(1)
+
+          required_top = ("version", "description", "homepage", "license", "architecture")
+          for path in files:
+              print(f"Checking {path}...")
+              with open(path, "r", encoding="utf-8") as f:
+                  doc = json.load(f)
+              if not isinstance(doc, dict):
+                  sys.exit(f"ERROR: {path} root must be a JSON object")
+              for key in required_top:
+                  if not doc.get(key):
+                      sys.exit(f"ERROR: {path} missing required key '{key}'")
+              arch64 = doc["architecture"].get("64bit") if isinstance(doc["architecture"], dict) else None
+              if not isinstance(arch64, dict):
+                  sys.exit(f"ERROR: {path} missing required 'architecture.64bit' object")
+              url = arch64.get("url")
+              digest = arch64.get("hash")
+              if not isinstance(url, str) or not url.startswith("https://"):
+                  sys.exit(f"ERROR: {path} has invalid 'architecture.64bit.url'")
+              if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest.lower()):
+                  sys.exit(f"ERROR: {path} has invalid SHA-256 'architecture.64bit.hash'")
+              print(f"OK: {path} (v{doc['version']})")
+          PY
